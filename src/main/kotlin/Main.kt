@@ -26,5 +26,10 @@ fun main() {
     println("")
     println("Advent Of Code Day 2.")
     println("The total distance of the robot is...")
-    println(FulminatingFarmland.getDistance(FulminatingFarmland.getRobotString(File("src/main/resources/FulminatingFarmlandRobotInstructions.txt"))))
+    val instructionsFile = File("src/main/resources/FulminatingFarmlandRobotInstructions.txt")
+    val robotString = FulminatingFarmland.getRobotString(instructionsFile)
+    println(FulminatingFarmland.getDistance(robotString))
+    println("")
+    println("The greatest distance of the robot is...")
+    println(FulminatingFarmland.getDistance(FulminatingFarmland.getGreatestDistanceString(robotString)))
 }

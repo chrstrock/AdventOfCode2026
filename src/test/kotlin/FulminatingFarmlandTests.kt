@@ -40,4 +40,28 @@ class FulminatingFarmlandTests {
         assertEquals("rrbbyy", greatestDistanceRobotString)
         assertEquals(32, FulminatingFarmland.getDistance(greatestDistanceRobotString))
     }
+
+    @Test
+    fun sortRobotStringvrvbvg() {
+        val testRobotString = "vrvbvg"
+        val greatestDistanceRobotString = FulminatingFarmland.getGreatestDistanceString(testRobotString)
+        assertEquals("rvvvbg", greatestDistanceRobotString)
+        assertEquals(33, FulminatingFarmland.getDistance(greatestDistanceRobotString))
+    }
+
+    @Test
+    fun sortRobotStringgroovyyoyo() {
+        val testRobotString = "groovyyoyo"
+        val greatestDistanceRobotString = FulminatingFarmland.getGreatestDistanceString(testRobotString)
+        assertEquals("rvgyyyoooo", greatestDistanceRobotString)
+        assertEquals(55, FulminatingFarmland.getDistance(greatestDistanceRobotString))
+    }
+
+    @Test
+    fun sortRobotStringroygbvroygbvroygbv() {
+        val testRobotString = "roygbvroygbvroygbv"
+        val greatestDistanceRobotString = FulminatingFarmland.getGreatestDistanceString(testRobotString)
+        assertEquals("rrrvvvbbbgggyyyooo", greatestDistanceRobotString)
+        assertEquals(103, FulminatingFarmland.getDistance(greatestDistanceRobotString))
+    }
 }

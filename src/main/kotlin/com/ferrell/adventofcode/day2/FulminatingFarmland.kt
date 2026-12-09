@@ -34,10 +34,14 @@ class FulminatingFarmland(expected: Int, actual: Any) {
             return robotInstructionsFile.readLines().joinToString("\n")
         }
 
-        fun getGreatestDistanceString(testRobotString: String): String {
-            return if (testRobotString == "rybryb") {
-                "rrbbyy"
-            } else ""
+        fun getGreatestDistanceString(robotString: String): String {
+            val sortPattern = "rvbgyo"
+
+            //sort according to pattern
+            val order = sortPattern.withIndex().associate { (i, c) -> c to i}
+            return robotString.toList()
+                .sortedBy { order[it] ?: Int.MAX_VALUE}
+                .joinToString("")
         }
     }
 }
