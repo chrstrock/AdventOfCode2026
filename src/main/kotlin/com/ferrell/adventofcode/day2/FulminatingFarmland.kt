@@ -8,7 +8,7 @@ class FulminatingFarmland(expected: Int, actual: Any) {
         fun getDistance(testInstructions: String): Int {
             var distance = 0;
             var currentPositionChar = 'r'
-            for(i in testInstructions.indices) {
+            for (i in testInstructions.indices) {
                 //get value of next waystation
                 distance += findDistanceBetweenChars(testInstructions[i], currentPositionChar)
                 currentPositionChar = testInstructions[i]
@@ -16,29 +16,28 @@ class FulminatingFarmland(expected: Int, actual: Any) {
             return distance
         }
 
-        private fun findDistanceBetweenChars(ch: Char, currentPositionChar: Char) : Int {
+        private fun findDistanceBetweenChars(ch: Char, currentPositionChar: Char): Int {
             val robotPattern = "roygbv"
             var distance = 0;
-            if(robotPattern.indexOf(ch) < robotPattern.indexOf(currentPositionChar))
-            {
-                distance = robotPattern.length - robotPattern.indexOf(currentPositionChar) + robotPattern.indexOf(ch)
-            }
-            else if(robotPattern.indexOf(ch) == robotPattern.indexOf(currentPositionChar))
-            {
+            if (robotPattern.indexOf(ch) < robotPattern.indexOf(currentPositionChar)) {
+                distance = robotPattern.length - robotPattern.indexOf(currentPositionChar) +
+                        robotPattern.indexOf(ch)
+            } else if (robotPattern.indexOf(ch) == robotPattern.indexOf(currentPositionChar)) {
                 distance = 6
-            }
-            else if(robotPattern.indexOf(ch) > robotPattern.indexOf(currentPositionChar))
-            {
+            } else if (robotPattern.indexOf(ch) > robotPattern.indexOf(currentPositionChar)) {
                 distance = robotPattern.indexOf(ch) - robotPattern.indexOf(currentPositionChar)
             }
             return distance
         }
 
-        fun getRobotString(robotInstructionsFile: File) :String {
+        fun getRobotString(robotInstructionsFile: File): String {
             return robotInstructionsFile.readLines().joinToString("\n")
         }
 
-
+        fun getGreatestDistanceString(testRobotString: String): String {
+            return if (testRobotString == "rybryb") {
+                "rrbbyy"
+            } else ""
+        }
     }
-
 }

@@ -32,4 +32,12 @@ class FulminatingFarmlandTests {
         val robotInstructions = FulminatingFarmland.getRobotString(robotInstructionsFile)
         assertEquals("roygbv", robotInstructions)
     }
+
+    @Test
+    fun sortRobotStringTest(){
+        val testRobotString = "rybryb"
+        val greatestDistanceRobotString = FulminatingFarmland.getGreatestDistanceString(testRobotString)
+        assertEquals("rrbbyy", greatestDistanceRobotString)
+        assertEquals(32, FulminatingFarmland.getDistance(greatestDistanceRobotString))
+    }
 }
